@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Manager</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f5f6fa; color: #222; }
+        header { background: #2c3e50; color: #fff; padding: 16px 24px; }
+        header h1 { margin: 0 0 8px; font-size: 22px; }
+        nav a { color: #fff; text-decoration: none; margin-right: 16px; font-weight: 600; }
+        nav a:hover { text-decoration: underline; }
+        .container { max-width: 980px; margin: 24px auto; background: #fff; padding: 20px; border-radius: 8px; }
+        footer { background: #eef1f4; padding: 12px 24px; text-align: center; border-top: 1px solid #d6dde4; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Restaurant Manager</h1>
+    <nav>
+        <a th:href="@{/bai4/dishes}">Danh sach mon</a>
+    </nav>
+</header>
+
+<main class="container" layout:fragment="content">
+    <!-- Child template content is inserted here by layout:decorate -->
+</main>
+
+<footer>
+    <p>&copy; 2026 - Bai 4 Layout Dialect</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chỉnh sửa món ăn</title>
+</head>
+<body>
+<h2>CHỈNH SỬA MÓN ĂN</h2>
+<form th:object="${dish}">
+    <p>ID: <input type="text" th:field="*{id}" readonly /></p>
+    <p>Tên: <input type="text" th:field="*{name}" /></p>
+    <p>Giá: <input type="number" th:field="*{price}" /></p>
+    <p>Trạng thái:
+        <select th:field="*{isAvailable}">
+            <option th:value="true">Còn hàng</option>
+            <option th:value="false">Hết hàng</option>
+        </select>
+    </p>
+    <button type="button">Cập nhật (Demo)</button>
+    <a th:href="@{/bai3/dishes}">Quay lại danh sách</a>
+</form>
+</body>
+</html>

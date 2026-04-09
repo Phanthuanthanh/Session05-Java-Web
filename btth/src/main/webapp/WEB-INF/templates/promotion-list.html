@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main-layout}">
+<head>
+    <title>Thực Đơn Ưu Đãi</title>
+    <style>
+        .promotion-box { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: auto; }
+        .dish-item { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .hot-deal-label { background: #ff4757; color: white; padding: 4px 8px; border-radius: 5px; font-weight: bold; font-size: 0.8em; }
+        .price-old { text-decoration: line-through; color: #777; margin-right: 10px; }
+        .price-new { color: #2ed573; font-weight: bold; font-size: 1.2em; }
+        .empty-alert { padding: 30px; background: #f1f2f6; border-radius: 8px; text-align: center; color: #57606f; }
+    </style>
+</head>
+<body>
+<div layout:fragment="content" class="promotion-box">
+    <h2 style="text-align: center; color: #2f3542;">DANH SÁCH MÓN ĂN ƯU ĐÃI</h2>
+
+    <div th:if="${#lists.isEmpty(dishes)}" class="empty-alert">
+        <h3>Hiện chưa có chương trình ưu đãi, quý khách vui lòng quay lại sau!</h3>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(dishes)}">
+        <div th:each="dish : ${dishes}" class="dish-item">
+            <div>
+                <h3 th:text="${dish.name}" style="margin: 0;">Tên món</h3>
+                <small th:text="'Giảm giá: ' + ${dish.discountPercent} + '%'"></small>
+            </div>
+
+            <div style="text-align: right;">
+                <div th:if="${dish.discountPercent > 20}" class="hot-deal-label">HOT DEAL</div>
+                <div>
+                    <span class="price-old" th:text="${#numbers.formatDecimal(dish.originalPrice, 0, 'COMMA', 0, 'POINT')} + 'đ'"></span>
+                    <span class="price-new" th:text="${#numbers.formatDecimal(dish.originalPrice * (100 - dish.discountPercent) / 100, 0, 'COMMA', 0, 'POINT')} + 'đ'"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

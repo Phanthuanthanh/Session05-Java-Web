@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thực đơn nhà hàng</title>
+    <style>
+        .out-of-stock { color: red; font-weight: bold; }
+        .in-stock { color: green; }
+        table { width: 60%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+<h2>DANH SÁCH THỰC ĐƠN NHÀ HÀNG</h2>
+
+<div th:if="${#lists.isEmpty(listDish)}">
+    <p style="font-style: italic; color: #666;">
+        Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau.
+    </p>
+</div>
+
+<table th:unless="${#lists.isEmpty(listDish)}" border="1">
+    <thead>
+    <tr style="background-color: #f2f2f2;">
+        <th>ID</th>
+        <th>Tên món</th>
+        <th>Giá (VNĐ)</th>
+        <th>Trạng thái</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="dish : ${listDish}">
+        <td th:text="${dish.id}"></td>
+        <td th:text="${dish.name}"></td>
+        <td th:text="${#numbers.formatDecimal(dish.price, 0, 'POINT', 0, 'COMMA')}"></td>
+        <td>
+            <span th:if="${dish.isAvailable}" class="in-stock">Còn hàng</span>
+            <span th:unless="${dish.isAvailable}" class="out-of-stock">Hết hàng</span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
